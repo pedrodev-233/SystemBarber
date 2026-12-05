@@ -1,3 +1,10 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Agendamento
+
+
+@admin.register(Agendamento)
+class AgendamentoAdmin(admin.ModelAdmin):
+    list_display = ("nome", "telefone", "servico", "horario")
+    list_filter = ("servico", "horario")
+    search_fields = ("nome", "telefone")

@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111311">
+    <meta name="description" content="Agende seu horário na Barbearia Santos.">
+    <title>Agendar horário — Barbearia Santos</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="booking-page">
+    <header class="booking-header">
+        <div class="container">
+            <a class="brand" href="{% url 'index' %}" aria-label="Barbearia Santos, página inicial">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span class="brand-name">SANTOS<span>BARBEARIA</span></span>
+            </a>
+            <a class="booking-back" href="{% url 'index' %}">Voltar para o início <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <main class="booking-main container">
+        <section class="booking-card" aria-labelledby="booking-title">
+            <div class="booking-intro">
+                <p class="eyebrow"><span class="eyebrow-line"></span> SUA CADEIRA ESTÁ TE ESPERANDO</p>
+                <h1 id="booking-title">Agende seu<br><span>horário.</span></h1>
+                <p>Preencha seus dados e escolha o serviço e o melhor horário para você.</p>
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="booking-success" role="status">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <form class="booking-form" method="post">
+                {% csrf_token %}
+                <div class="booking-field">
+                    <label for="nome">Nome</label>
+                    <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" value="{{ valores.nome }}" required>
+                    {% if erros.nome %}<span class="booking-error">{{ erros.nome }}</span>{% endif %}
+                </div>
+
+                <div class="booking-field">
+                    <label for="telefone">Telefone</label>
+                    <input id="telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" value="{{ valores.telefone }}" required>
+                    {% if erros.telefone %}<span class="booking-error">{{ erros.telefone }}</span>{% endif %}
+                </div>
+
+                <div class="booking-field">
+                    <label for="servico">Serviço</label>
+                    <select id="servico" name="servico" required>
+                        <option value="" disabled {% if not valores.servico %}selected{% endif %}>Selecione um serviço</option>
+                        <option value="corte_masculino" {% if valores.servico == "corte_masculino" %}selected{% endif %}>Corte masculino</option>
+                        <option value="corte_degrade" {% if valores.servico == "corte_degrade" %}selected{% endif %}>Corte Degradê</option>
+                        <option value="corte_barba" {% if valores.servico == "corte_barba" %}selected{% endif %}>Corte + Barba</option>
+                    </select>
+                    {% if erros.servico %}<span class="booking-error">{{ erros.servico }}</span>{% endif %}
+                </div>
+
+                <div class="booking-field">
+                    <label for="horario">Data e horário</label>
+                    <input id="horario" name="horario" type="datetime-local" value="{{ valores.horario }}" required>
+                    {% if erros.horario %}<span class="booking-error">{{ erros.horario }}</span>{% endif %}
+                </div>
+
+                <button class="button booking-submit" type="submit">Solicitar agendamento <span aria-hidden="true">↗</span></button>
+                <p class="booking-note">Sua solicitação será registrada para confirmação pela barbearia.</p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
