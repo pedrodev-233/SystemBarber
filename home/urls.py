@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import index, agendar
+from .views import agendar, index, superuser_dashboard
 
 urlpatterns = [
     path('', index, name='index'),

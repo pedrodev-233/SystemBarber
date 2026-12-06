@@ -1263,6 +1263,162 @@ h2 {
     margin-top: 20px;
 }
 
+.superuser-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 78% 15%, rgba(169, 122, 72, .12), transparent 28rem),
+        var(--ink);
+    color: var(--cream);
+}
+
+.superuser-main {
+    padding-block: 64px 80px;
+}
+
+.superuser-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 42px;
+}
+
+.superuser-heading .eyebrow {
+    color: var(--caramel);
+}
+
+.superuser-heading h1 {
+    margin-bottom: 14px;
+    font-size: clamp(42px, 6vw, 64px);
+}
+
+.superuser-heading h1 span {
+    color: var(--caramel);
+}
+
+.superuser-description {
+    max-width: 500px;
+    margin-bottom: 0;
+    color: #b4b6ab;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.superuser-total {
+    min-width: 150px;
+    display: grid;
+    gap: 6px;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    background: rgba(27, 30, 26, .72);
+}
+
+.superuser-total strong {
+    color: var(--caramel);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.superuser-total span {
+    color: #b4b6ab;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.superuser-days {
+    display: grid;
+    gap: 18px;
+}
+
+.agenda-day {
+    border: 1px solid var(--line);
+    background: rgba(27, 30, 26, .78);
+}
+
+.agenda-day-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 19px 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.agenda-day-heading h2 {
+    margin: 0;
+    color: var(--caramel);
+    font-size: 24px;
+}
+
+.agenda-day-heading span {
+    color: #b4b6ab;
+    font-size: 11px;
+}
+
+.agenda-table-wrap {
+    overflow-x: auto;
+}
+
+.agenda-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.agenda-table th,
+.agenda-table td {
+    padding: 15px 24px;
+    border-bottom: 1px solid rgba(243, 240, 232, .08);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.agenda-table th {
+    color: #999c91;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.agenda-table td {
+    color: #e3e1d8;
+}
+
+.agenda-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.agenda-table .agenda-time {
+    color: var(--caramel);
+    font-weight: 800;
+}
+
+.agenda-empty {
+    padding: 64px 24px;
+    border: 1px solid var(--line);
+    background: rgba(27, 30, 26, .78);
+    text-align: center;
+}
+
+.agenda-empty > span {
+    color: var(--caramel);
+    font-size: 26px;
+}
+
+.agenda-empty h2 {
+    margin: 16px 0 8px;
+    font-size: 27px;
+}
+
+.agenda-empty p {
+    margin-bottom: 0;
+    color: #b4b6ab;
+    font-size: 12px;
+}
+
 @media (max-width: 760px) {
     .booking-header .container {
         min-height: 74px;
@@ -1297,5 +1453,34 @@ h2 {
     .booking-form {
         gap: 15px;
         padding: 26px;
+    }
+
+    .superuser-main {
+        padding-block: 38px 56px;
+    }
+
+    .superuser-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 22px;
+        margin-bottom: 28px;
+    }
+
+    .superuser-heading h1 {
+        font-size: 46px;
+    }
+
+    .superuser-total {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .agenda-day-heading {
+        padding: 16px;
+    }
+
+    .agenda-table th,
+    .agenda-table td {
+        padding: 13px 16px;
     }
 }

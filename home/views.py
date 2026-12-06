@@ -1,4 +1,9 @@
+from itertools import groupby
+
+from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core.exceptions import PermissionDenied
+from django.db.models.functions import TruncDate
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
@@ -60,3 +65,5 @@ def agendar(request):
         "home/agendar.html",
         {"valores": valores, "erros": erros},
     )
+
+
