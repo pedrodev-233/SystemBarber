@@ -1,5 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
-# Create your views here.
-def login_barber(request):  
-    return render(request, 'receptor/login_barber.html')
+# Create your views here.   
+def login_view(request):
+    return render(request, 'receptor/login.html')

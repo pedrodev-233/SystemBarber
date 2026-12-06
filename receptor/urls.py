@@ -1,7 +1,7 @@
 from django.urls import path
-from .views import login_barber
+from .views import login_view
 
 urlpatterns = [
-    path('', login_barber, name='login_barber'),
+    path('', login_view, name='login_barber'),
 ]
 

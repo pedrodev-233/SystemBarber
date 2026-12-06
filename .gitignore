@@ -5,3 +5,5 @@ __pycache__/
 error.log
 home/migrations/__pycache__
 home/__pycache__/
+receptor/migrations/__pycache__
+receptor/__pycache__/
