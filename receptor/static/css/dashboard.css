@@ -1,0 +1,531 @@
+:root {
+    color-scheme: dark;
+    --dashboard-ink: #111311;
+    --dashboard-panel: #181b18;
+    --dashboard-raised: #20231f;
+    --dashboard-paper: #f3f0e8;
+    --dashboard-muted: #a4a69b;
+    --dashboard-accent: #bd8c57;
+    --dashboard-line: rgba(243, 240, 232, .13);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.dashboard-page {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 82% 0, rgba(189, 140, 87, .09), transparent 34rem),
+        var(--dashboard-ink);
+    color: var(--dashboard-paper);
+}
+
+a {
+    color: inherit;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 88px;
+    padding: 18px max(5vw, calc((100vw - 1200px) / 2));
+    border-bottom: 1px solid var(--dashboard-line);
+    background: rgba(17, 19, 17, .78);
+}
+
+.dashboard-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--dashboard-paper);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-decoration: none;
+}
+
+.dashboard-brand > span:last-child {
+    display: grid;
+    gap: 4px;
+}
+
+.dashboard-brand > span:last-child span {
+    color: var(--dashboard-accent);
+    font-size: 9px;
+    letter-spacing: .34em;
+}
+
+.dashboard-brand-mark {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border: 1px solid var(--dashboard-accent);
+    color: var(--dashboard-accent);
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.dashboard-account {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.dashboard-account-name {
+    color: var(--dashboard-muted);
+    font-size: 13px;
+}
+
+.dashboard-account form {
+    margin: 0;
+}
+
+.dashboard-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 0 10px 14px;
+    border: 0;
+    border-left: 1px solid var(--dashboard-line);
+    background: transparent;
+    color: var(--dashboard-paper);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    transition: color .2s ease;
+}
+
+.dashboard-logout span {
+    color: var(--dashboard-accent);
+}
+
+.dashboard-logout:hover,
+.dashboard-logout:focus-visible {
+    color: var(--dashboard-accent);
+}
+
+.dashboard-main {
+    width: min(1120px, calc(100% - 64px));
+    margin: 0 auto;
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 80px 0 65px;
+}
+
+.dashboard-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 20px;
+    color: var(--dashboard-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.dashboard-eyebrow > span {
+    width: 25px;
+    height: 1px;
+    background: currentColor;
+}
+
+.dashboard-heading h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(52px, 7vw, 82px);
+    font-weight: 400;
+    letter-spacing: -.05em;
+    line-height: .96;
+}
+
+.dashboard-heading h1 em {
+    color: var(--dashboard-accent);
+    font-weight: 400;
+}
+
+.dashboard-description {
+    max-width: 450px;
+    margin: 22px 0 0;
+    color: var(--dashboard-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.dashboard-total {
+    display: grid;
+    min-width: 170px;
+    gap: 8px;
+    padding: 19px 22px;
+    border: 1px solid var(--dashboard-line);
+    background: rgba(24, 27, 24, .7);
+}
+
+.dashboard-total span:first-child {
+    color: var(--dashboard-accent);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    line-height: 1;
+}
+
+.dashboard-total span:last-child {
+    color: var(--dashboard-muted);
+    font-size: 9px;
+    letter-spacing: .18em;
+}
+
+.dashboard-schedule {
+    border: 1px solid var(--dashboard-line);
+    background: rgba(24, 27, 24, .72);
+}
+
+.schedule-heading {
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 360px);
+    align-items: end;
+    gap: 16px 28px;
+    padding: 28px 30px 24px;
+    border-bottom: 1px solid var(--dashboard-line);
+}
+
+.schedule-heading .dashboard-eyebrow {
+    margin-bottom: 11px;
+}
+
+.schedule-heading h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: -.025em;
+}
+
+.schedule-search {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.schedule-search input {
+    width: 100%;
+    min-height: 43px;
+    padding: 0 13px;
+    border: 1px solid var(--dashboard-line);
+    border-radius: 0;
+    outline: none;
+    background: var(--dashboard-ink);
+    color: var(--dashboard-paper);
+    font: inherit;
+    font-size: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.schedule-search input::placeholder {
+    color: #777a71;
+}
+
+.schedule-search input:focus {
+    border-color: var(--dashboard-accent);
+    box-shadow: 0 0 0 3px rgba(189, 140, 87, .12);
+}
+
+.schedule-status {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--dashboard-muted);
+    font-size: 11px;
+}
+
+.schedule-status[data-state="empty"] {
+    color: var(--dashboard-accent);
+}
+
+.schedule-table-wrap {
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.schedule-table th {
+    padding: 15px 20px;
+    background: rgba(17, 19, 17, .45);
+    color: var(--dashboard-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.schedule-table th:first-child,
+.schedule-table td:first-child {
+    padding-left: 30px;
+}
+
+.schedule-table th:last-child,
+.schedule-table td:last-child {
+    padding-right: 30px;
+}
+
+.schedule-table td {
+    padding: 20px;
+    border-top: 1px solid var(--dashboard-line);
+    color: var(--dashboard-muted);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.schedule-table tbody tr:first-child td {
+    border-top: 0;
+}
+
+.schedule-table tbody tr:not(.schedule-no-results):hover {
+    background: rgba(243, 240, 232, .025);
+}
+
+.schedule-date,
+.schedule-time {
+    display: block;
+    white-space: nowrap;
+}
+
+.schedule-date {
+    color: var(--dashboard-paper);
+    font-weight: 600;
+}
+
+.schedule-time {
+    margin-top: 5px;
+    color: var(--dashboard-accent);
+    font-size: 11px;
+}
+
+.schedule-client {
+    color: var(--dashboard-paper) !important;
+    font-weight: 600;
+}
+
+.schedule-service {
+    display: inline-block;
+    padding: 7px 10px;
+    border: 1px solid rgba(189, 140, 87, .3);
+    color: var(--dashboard-accent);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.schedule-complete {
+    padding: 9px 12px;
+    border: 1px solid rgba(189, 140, 87, .45);
+    background: transparent;
+    color: var(--dashboard-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.schedule-complete:hover {
+    background: var(--dashboard-accent);
+    color: var(--dashboard-ink);
+}
+
+.schedule-empty {
+    padding: 40px 20px !important;
+    color: var(--dashboard-muted) !important;
+    text-align: center;
+}
+
+.schedule-no-results[hidden] {
+    display: none !important;
+}
+
+.dashboard-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px 0 38px;
+    color: #777a71;
+    font-size: 10px;
+    letter-spacing: .04em;
+}
+
+.dashboard-footer a {
+    color: var(--dashboard-muted);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.dashboard-footer a span {
+    margin-right: 7px;
+    color: var(--dashboard-accent);
+}
+
+.dashboard-footer a:hover,
+.dashboard-footer a:focus-visible {
+    color: var(--dashboard-paper);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 720px) {
+    .dashboard-header {
+        min-height: 74px;
+        padding: 14px 22px;
+    }
+
+    .dashboard-account {
+        gap: 12px;
+    }
+
+    .dashboard-account-name {
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .dashboard-main {
+        width: min(100% - 36px, 560px);
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        padding: 56px 0 40px;
+    }
+
+    .dashboard-total {
+        min-width: 120px;
+        padding: 15px;
+    }
+
+    .dashboard-total span:first-child {
+        font-size: 32px;
+    }
+
+    .schedule-heading {
+        grid-template-columns: 1fr;
+        padding: 23px 20px;
+    }
+
+    .schedule-search,
+    .schedule-status {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .schedule-table {
+        min-width: 760px;
+    }
+
+    .schedule-table th:first-child,
+    .schedule-table td:first-child {
+        padding-left: 20px;
+    }
+
+    .schedule-table th:last-child,
+    .schedule-table td:last-child {
+        padding-right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-brand {
+        gap: 9px;
+        font-size: 11px;
+    }
+
+    .dashboard-brand > span:last-child span {
+        font-size: 8px;
+    }
+
+    .dashboard-brand-mark {
+        width: 37px;
+        height: 37px;
+        font-size: 21px;
+    }
+
+    .dashboard-account {
+        gap: 8px;
+    }
+
+    .dashboard-account-name {
+        display: none;
+    }
+
+    .dashboard-logout {
+        padding-left: 10px;
+    }
+
+    .dashboard-main {
+        width: calc(100% - 32px);
+    }
+
+    .dashboard-heading {
+        display: grid;
+        gap: 26px;
+        padding: 44px 0 32px;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 57px;
+    }
+
+    .dashboard-description {
+        margin-top: 16px;
+        font-size: 13px;
+    }
+
+    .dashboard-total {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: fit-content;
+    }
+
+    .dashboard-total span:last-child {
+        font-size: 8px;
+    }
+
+    .schedule-heading h2 {
+        font-size: 24px;
+    }
+
+    .dashboard-footer {
+        align-items: flex-start;
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

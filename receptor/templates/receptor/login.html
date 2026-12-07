@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111311">
-    <meta name="description" content="Acesse a área da equipe da Barbearia Santos.">
-    <title>Entrar — Barbearia Santos</title>
+    <meta name="description" content="Acesse o painel de superusuário da Barbearia Santos.">
+    <title>Acesso do superuser — Barbearia Santos</title>
     <link rel="stylesheet" href="{% static 'css/receptor-login.css' %}">
 </head>
 <body class="receptor-login">
@@ -18,7 +18,7 @@
             </a>
 
             <div class="login-brand-copy">
-                <p class="login-eyebrow"><span></span> ACESSO DA EQUIPE</p>
+                <p class="login-eyebrow"><span></span> PAINEL DO SUPERUSER</p>
                 <h1>Seu trabalho.<br><span>Seu espaço.</span></h1>
                 <p>Entre para acompanhar os agendamentos e cuidar de cada detalhe da experiência Santos.</p>
             </div>
@@ -36,10 +36,10 @@
             <div class="login-card">
                 <p class="login-eyebrow"><span></span> ÁREA DO BARBEIRO</p>
                 <h2 id="login-title">Bem-vindo<br>de volta.</h2>
-                <p class="login-description">Informe seus dados para acessar sua conta.</p>
+                <p class="login-description">Entre com sua conta de superusuário para visualizar os agendamentos.</p>
 
                 {% if form.non_field_errors %}
-                    <p class="login-error" role="alert">Não foi possível entrar. Confira seu usuário e sua senha.</p>
+                    <p class="login-error" role="alert">Não foi possível entrar. Verifique suas credenciais e permissões.</p>
                 {% endif %}
 
                 <form class="login-form" method="post">
@@ -52,12 +52,8 @@
                             id="id_username"
                             name="username"
                             type="text"
-                            value="{{ form.username.value|default_if_none:'' }}"
-                            autocomplete="username"
                             placeholder="Digite seu usuário"
                             required
-                            autofocus
-                            {% if form.username.errors %}aria-invalid="true" aria-describedby="username-error"{% endif %}
                         >
                         {% if form.username.errors %}
                             <span class="login-field-error" id="username-error">Informe seu usuário.</span>
@@ -70,10 +66,8 @@
                             id="id_password"
                             name="password"
                             type="password"
-                            autocomplete="current-password"
                             placeholder="Digite sua senha"
                             required
-                            {% if form.password.errors %}aria-invalid="true" aria-describedby="password-error"{% endif %}
                         >
                         {% if form.password.errors %}
                             <span class="login-field-error" id="password-error">Informe sua senha.</span>
@@ -83,7 +77,7 @@
                     <button class="login-submit" type="submit">Entrar na minha conta <span aria-hidden="true">↗</span></button>
                 </form>
 
-                <p class="login-security"><span aria-hidden="true">✳</span> Acesso exclusivo para a equipe da barbearia.</p>
+                <p class="login-security"><span aria-hidden="true">✳</span> Acesso exclusivo para superusuários.</p>
             </div>
 
             <p class="login-copyright">© 2026 Barbearia Santos · Seu estilo. Nossa tradição.</p>

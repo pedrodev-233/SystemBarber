@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111311">
+    <meta name="description" content="Painel de agendamentos da Barbearia Santos.">
+    <title>Agenda — Barbearia Santos</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <script src="{% static 'js/dashboard.js' %}" defer></script>
+</head>
+<body class="dashboard-page" data-api-url="{{ api_url }}">
+    <header class="dashboard-header">
+        <a class="dashboard-brand" href="{% url 'index' %}" aria-label="Barbearia Santos, página inicial">
+            <span class="dashboard-brand-mark" aria-hidden="true">S</span>
+            <span>SANTOS<span>BARBEARIA</span></span>
+        </a>
+        <div class="dashboard-account">
+            <span class="dashboard-account-name">{{ request.user.get_username }}</span>
+            <form method="post" action="{% url 'login_barber' %}">
+                {% csrf_token %}
+                <button class="dashboard-logout" type="submit">Sair <span aria-hidden="true">↗</span></button>
+            </form>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="dashboard-heading">
+            <div>
+                <p class="dashboard-eyebrow"><span></span> PAINEL DO SUPERUSER</p>
+                <h1>Agenda da<br><em>barbearia.</em></h1>
+                <p class="dashboard-description">Acompanhe os próximos horários e os dados de cada cliente.</p>
+            </div>
+            <div class="dashboard-total" aria-label="Total de agendamentos">
+                <span id="total-count">{{ agendamentos|length }}</span>
+                <span>AGENDAMENTOS</span>
+            </div>
+        </div>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="schedule-status" role="status">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <section class="dashboard-schedule" aria-labelledby="schedule-title">
+            <div class="schedule-heading">
+                <div>
+                    <p class="dashboard-eyebrow"><span></span> VISÃO GERAL</p>
+                    <h2 id="schedule-title">Horários marcados</h2>
+                </div>
+                <label class="schedule-search">
+                    <span class="visually-hidden">Buscar agendamento</span>
+                    <input
+                        id="appointment-search"
+                        type="search"
+                        placeholder="Buscar cliente, telefone ou serviço"
+                        autocomplete="off"
+                    >
+                </label>
+                <p class="schedule-status" id="dashboard-status" role="status" aria-live="polite">
+                    Agendamentos carregados.
+                </p>
+            </div>
+
+            <div class="schedule-table-wrap">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Data e horário</th>
+                            <th scope="col">Cliente</th>
+                            <th scope="col">Telefone</th>
+                            <th scope="col">Serviço</th>
+                            <th scope="col">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-list" aria-live="polite">
+                        {% if agendamentos %}
+                            {% for agendamento in agendamentos %}
+                                <tr>
+                                    <td data-label="Data e horário">
+                                        <span class="schedule-date">{{ agendamento.horario|date:"d/m/Y" }}</span>
+                                        <span class="schedule-time">{{ agendamento.horario|date:"H:i" }}</span>
+                                    </td>
+                                    <td data-label="Cliente" class="schedule-client">{{ agendamento.nome }}</td>
+                                    <td data-label="Telefone">{{ agendamento.telefone }}</td>
+                                    <td data-label="Serviço">
+                                        <span class="schedule-service">{{ agendamento.get_servico_display }}</span>
+                                    </td>
+                                    <td data-label="Ação">
+                                        <form method="post" action="{% url 'agendamento_realizado' agendamento.id %}">
+                                            {% csrf_token %}
+                                            <button class="schedule-complete" type="submit">REALIZADO</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td class="schedule-empty" colspan="5">Nenhum serviço agendado.</td>
+                            </tr>
+                        {% endif %}
+                        <tr class="schedule-no-results" hidden>
+                            <td class="schedule-empty" colspan="5">Nenhum agendamento corresponde à busca.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <a href="{% url 'index' %}"><span aria-hidden="true">←</span> Voltar ao site</a>
+            <span>© 2026 Barbearia Santos</span>
+        </footer>
+    </main>
+</body>
+</html>
