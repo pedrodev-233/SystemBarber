@@ -5,14 +5,6 @@ from .models import Agendamento
 
 
 class AgendamentoForm(forms.ModelForm):
-    horario = forms.DateTimeField(
-        input_formats=["%Y-%m-%dT%H:%M"],
-        error_messages={
-            "required": "Informe a data e o horário.",
-            "invalid": "Informe uma data e horário válidos.",
-        },
-    )
-
     class Meta:
         model = Agendamento
         fields = ["nome", "telefone", "servico", "horario"]
